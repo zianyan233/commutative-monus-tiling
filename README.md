@@ -1,5 +1,7 @@
 # Wang Tiles and Monus Extensions of Finite Commutative Semirings
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133654.svg)](https://doi.org/10.5281/zenodo.25133654)
+
 For the earlier finite-table undecidability result allowing noncommutative inputs, see the [companion preprint](https://github.com/zianyan233/monus-embedding-undecidability). This work handles commutative inputs via an independent tiling construction.
 
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Preprint · 13 December 2026

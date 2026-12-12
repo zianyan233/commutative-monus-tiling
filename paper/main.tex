@@ -1,0 +1,223 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=29mm,right=29mm,headheight=13pt,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F5B}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Wang Tiles and Monus Extensions of Finite Commutative Semirings},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.09}
+\newcommand{\mi}{\mathbin{\dot{-}}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Emb}{\mathsf{Emb}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Fin}{\mathsf{fin}}
+\newcommand{\Any}{\mathsf{any}}
+\newcommand{\markok}{\operatorname{Mark}}
+\newcommand{\capd}{\mathbf D}
+\newcommand{\Sat}{\mathsf F}
+\newcommand{\sct}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Tiling and monus extensions}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Algebra and computability\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11pt}{13.8pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 13 December 2026}\par
+\vspace{5pt}
+{\huge\color{ink}\bfseries Wang Tiles and Monus Extensions of\\[4pt]Finite Commutative Semirings}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
+\vspace{4pt}{\color{accent}\hrule}\vspace{7pt}
+\lead{Abstract.} We show that no total computable test separates two classes of finite commutative semirings: those embeddable in a \emph{finite commutative} semiring with monus, and those not embeddable in \emph{any} semiring with monus. A finite list of ordinary semiring tables records a nearest-neighbour tiling problem. Each table has at most \(3^{7n+22}\) elements for \(n\) tiles. In a target, subtraction recovers two hidden shifts. A maximal additive ideal then selects exactly one tile at every point. Conversely, capped convolution realizes the tables; two disjoint additive bases keep repeated shifts out of the finite input.
+
+\sct{1}{The decision question}
+
+A semiring has a commutative additive monoid, associative unital multiplication, two-sided distributivity and absorbing zero. The \emph{natural preorder} and the \emph{monus} law are
+\[
+ x\le y\ \Longleftrightarrow\ (\exists t)\ y=x+t,\qquad
+ x\mi y\le t\ \Longleftrightarrow\ x\le y+t.                           \tag{1}
+\]
+A target has antisymmetric natural order and an operation satisfying (1) for all triples. We require no distributivity over monus. An embedding is injective and preserves \(0,1,+,\cdot\); it need not reflect natural order. Inputs have no specified subtraction.
+
+\lead{Theorem 1.} Consider finite \emph{commutative} semirings given by full operation tables and constants, with antisymmetric natural order and \(3x=2x\) for all \(x\), where multiples denote repeated addition. No computable Boolean test halting on all such inputs can return
+\begin{itemize}
+\item yes whenever there is an embedding into a finite commutative target;
+\item no whenever there is no embedding, even allowing infinite and noncommutative targets.
+\end{itemize}
+In particular, each of the four embeddability problems obtained by independently imposing finiteness and commutativity on the target is undecidable.
+
+\lead{Theorem 2.} Some input of size at most \(3^{99}\) embeds into a commutative target but into no finite target, even a noncommutative one.
+
+\lead{Context.} Aglianò [1, §4.3] asks which semirings admit a monus extension. The finite obstruction characterization [2] does not provide a search cutoff. A different reduction [3] uses noncommuting matrix products to prove undecidability for unrestricted inputs. It does not settle commutative input tables. The present reduction needs no group embedding theorem. Its only external hardness input is a theorem on Wang tiles.
+
+\newpage
+\sct{2}{Which finite tables to query}
+
+Let \(I\) be a nonempty set of \(n\) tiles, with allowed pairs \(R_s\subseteq I^2\) in each direction \(s=e=(1,0),\,u=(0,1)\). A tiling of \(G=\ZZ^2\) or \(G=\ZZ/k\ZZ\times\ZZ/l\ZZ\), with \(k,l>0\), is a map \(F:G\to I\) such that
+\[
+ (F(g),F(g+s))\in R_s\qquad(g\in G;\ s=e,u).                         \tag{2}
+\]
+For Wang tiles use one symbol per listed tile, with right-left and top-bottom colour matching, respectively. No reflection, rotation or distinguished starting tile is allowed.
+
+\lead{External theorem.} No recursive set of tile systems contains all systems tiling a torus and excludes all systems failing to tile the plane. This is the recursive inseparability consequence of Gurevich and Koryakov [4, Theorem 1, Lemmas 1 and 2]. A periodic rectangle with matching opposite sides is precisely a torus here. For the two classical decision problems separately see [5, §2.4, Theorems 2.2 and 2.4]. We use neither a recurrent nor a seeded variant.
+
+\lead{A marking.} In an input semiring name
+\[
+ P_i\ (i\in I),\qquad U,V,N,N',\qquad M_s,M'_s\ (s=e,u).
+\]
+Names may coincide. Abbreviate
+\[
+ T=U+V,\qquad W=\sum_{i\in I}P_i,\qquad z=T+W,\qquad
+ B_{s,i}=\sum_{\{j:(j,i)\in R_s\}}P_j .
+\]
+In particular \(B_{s,i}\) sums the allowed \emph{predecessors} of \(i\). Require \(T+T=T,\ z+z\ne z\), and for both directions and all indicated tiles require
+\begin{align}
+ M_s+N'&=M'_s+N,                                                        \tag{3}\\
+ T+M_sW&=T+W,\qquad T+NW=T,                                            \tag{4}\\
+ T+M_sU&=T,\qquad T+M'_sV=T,                                           \tag{5}\\
+ T+2B_{s,i}+M_sP_i&=T+2B_{s,i}.                                        \tag{6}
+\end{align}
+These are semiring tests only. In particular \(B_{s,i}\) can be zero.
+
+\lead{List construction.} For every size from \(1\) to \(3^{7n+22}\), enumerate both operation tables and both constants on a numbered set of that size. Retain the tables satisfying the hypotheses of Theorem 1 that admit a marking. All conditions are decidable by finite loops, including natural comparisons using additive witnesses. The queries are the retained \emph{unmarked} tables. They are determined by the tile data alone, without any knowledge of an existing tiling, its periods, or a target.
+
+\newpage
+\sct{3}{A selector for simultaneous decompositions}
+
+Only the additive structure of a target is used here. By (1), if \(x\le a+b\), then \(v=x\mi a\le b\) and \(v\le x\). Also \(u=x\mi v\le a\), since \(x\le a+v\). We have
+\[
+                  x=u+v,\qquad u\le a,\quad v\le b.                   \tag{7}
+\]
+Indeed \(v\le x\) gives \(x=v+w\) for some \(w\); then \(u\le w\) and \(x\le v+u\). This needs no cancellation.
+
+\lead{Lemma 3.} In a naturally ordered additive monoid with monus satisfying \(3x=2x\), let \(2z\ne z\). There exists a lower set \(J\) containing \(0\), closed under addition, with \(z\notin J\), such that
+\begin{enumerate}
+\item all \(x\) with \(z+x=z\) belong to \(J\);
+\item if \(x,y\notin J\), then \(x+y\not\le z\).
+\end{enumerate}
+Consequently every finite decomposition of \(z\) has exactly one summand outside \(J\), counting occurrences. The same \(J\) works for all decompositions.
+
+\lead{Proof.} The set of elements absorbed by \(z\) contains zero, is lower and additively closed, and misses \(z\). Extend it to a maximal lower additive ideal \(J\) missing \(z\), using unions of chains. We do not ask for closure under multiplication.
+
+For \(x\notin J\), consider
+\[
+                 \{w:(\exists j\in J)\ w\le j+2x\}.
+\]
+It contains \(J\) and \(x\) and is a lower additive ideal since \(2x+2x=2x\). Thus \(z\le j+2x\) for some \(j\in J\).
+
+Given also \(s\le z\) outside \(J\), split \(s\) by (7) below \(j\) and \(2x\). The second part is outside \(J\); split it below \(x+x\). A part outside \(J\) survives, bounded by both \(x\) and \(s\). Starting with \(s=z\), apply this observation for \(x\) and then for \(y\). Whenever \(x,y\notin J\), we obtain a common lower bound \(t\notin J\).
+
+If \(x+y\le z\), then \(2t\le z\). Write \(z=2t+w\); then \(z+t=3t+w=z\), a contradiction. Finally, at least one term of a finite sum equal to \(z\) is outside \(J\) by additive closure, and two such terms would have sum at most \(z\). \qend
+
+\lead{Why a single selector matters.} Separate choices from different decompositions need not agree on neighbouring cells. The lower ideal picks one term from every translate of the same sum. Its additive closure also ensures that duplicating the allowed predecessor sum in (6) cannot create a false choice.
+
+\newpage
+\sct{4}{Extracting a tiling from any embedding}
+
+\lead{Lemma 4.} If any listed table embeds in a target, the plane can be tiled. If that target is finite, some torus can be tiled.
+
+\lead{Proof.} Identify the input with its image; all named elements commute with one another. The whole target satisfies \(3x=2x\), by multiplying the source identity \(3\cdot1=2\cdot1\) by any target element. Multiplication on either side preserves natural comparisons, by distributivity.
+
+\lead{Two sides.} Set \(q_s=M_s\mi N\). There is no reason for \(q_e,q_u\) to commute. Use instead the two additive maps
+\[
+                X(x)=q_e x,\qquad Y(x)=xq_u .
+\]
+They commute by associativity. Write \(D_s=X,Y\) respectively. The inequalities \(q_s\le M_s\) and \(q_s\le M'_s\) follow from (1) and (3). We also have \(M_s\le N+q_s\). Consequently
+\[
+ D_s T\le T,\qquad T+D_s W=z,\qquad D_s P_i\le T+2B_{s,i}.             \tag{8}
+\]
+For the first inequality, use the two upper bounds separately on \(U,V\) in (5) and \(2T=T\). For the equality, the first upper bound gives one direction by (4). For the other, \(T+M_sW\le T+NW+D_sW=T+D_sW\), multiplying on the appropriate side. The last inequality follows from (6).
+
+\lead{Translate and select.} For \(p=(a,b)\in\NN^2\), let \(A_p=X^aY^b\), so \(A_p(x)=q_e^a xq_u^b\). By induction \(A_pT\le T\) and \(T+A_pW=z\): apply \(A_p\) to the middle equality in (8), add \(T\), and use \(T+A_pT=T\). We have
+\[
+             z=T+\sum_i A_pP_i .
+\]
+As \(z+T=z\), Lemma 3 selects a unique tile \(c(p)\) with \(A_pP_{c(p)}\notin J\). If \(i=c(p+s)\), the selected term satisfies
+\[
+             A_{p+s}P_i\le T+2A_p B_{s,i}.
+\]
+Since \(J\) is lower and additive, some allowed predecessor at \(p\) must lie outside \(J\). It is \(c(p)\), so all local rules hold.
+
+\lead{Boundary.} A quadrant tiling yields a plane tiling by a limiting translation: translate the origin to \((n,n)\) and take a subsequence eventually constant on each finite box. The limit retains all adjacency constraints. In a finite target the powers of each \(q_s\) are eventually periodic. Beyond the two starting indices the operators, and thus the selected tiles, repeat with two positive axis periods. A tail rectangle tiles a torus. \qend
+
+\newpage
+\sct{5}{Building commuting masks from a tiling}
+
+Let \(F\) be a tiling of \(G\) as in (2). Put \(C=\ZZ/13\ZZ\). Use the two sets
+\[
+ A=\{1,2,4,5,6,7\},\qquad D=\{3,8,9,10,11,12\}.
+\]
+They partition the nonzero tags and satisfy \(A+A=A+D=D+D=C\) by direct enumeration. Neither \(A-D\) nor \(D-A\) contains \(0\).
+
+\lead{Ambient algebra.} Let \(\capd=\{0,1,2\}\) with integer addition and multiplication capped at \(2\). Use \emph{all} functions on \(G\times C\) with values in \(\capd\), with pointwise addition, truncated pointwise subtraction, and convolution
+\[
+                (fg)(z)=\sum_{x\in G\times C} f(x)g(z-x).
+\]
+An arbitrary sum is \(0\) if all entries vanish, \(1\) if one entry is \(1\) and every other entry vanishes, and \(2\) otherwise. This rule is invariant under bijective reindexing and regrouping, by checking sums \(0,1\); multiplication by a scalar commutes with the sum. Thus the two bracketings of a triple product both count the same weighted triples, and distributivity follows as well. The product is commutative with unit \(\delta_{(0,0)}\), where \(\delta\) denotes a point indicator. The natural order is pointwise, so (1) holds. The target is finite when \(G\) is finite.
+
+\lead{Values of the names.} Write \(N_L\) for the function equal to \(2\) on \(G\times L\) and zero elsewhere. Set
+\begin{align*}
+ N=N_A,\qquad N'&=N_D,\qquad U=N_{-D},\qquad V=N_{-A},\\
+ M_s&=\delta_{(-s,0)}+N,\qquad M'_s=\delta_{(-s,0)}+N',\\
+ P_i&=U+\chi_i,\quad
+ \chi_i(g,t)=\begin{cases}1&t=0,\ F(g)=i,\\0&\text{otherwise}.\end{cases}
+\end{align*}
+Now \(T\) is saturated at all nonzero tags and zero at tag \(0\). At tag \(0\), \(W\) is identically \(1\), so \(2z\ne z\), while \(2T=T\). Equation (3) is immediate.
+
+All other marking equations have \(T\) on both sides, so only tag \(0\) matters. The support of \(W\) uses tags \(0\) and \(-D\). Hence \(NW,M_sU,M'_sV\) vanish at tag \(0\) by the exclusions above. Convolution by \(\delta_{(-s,0)}\) reads the entry at \(g+s\); thus \(M_s W\) is \(1\) at tag \(0\). This proves (4)–(5). At that tag \(M_sP_i\) equals \(1\) precisely when \(F(g+s)=i\) and vanishes otherwise. In the former case \(F(g)\) contributes to \(B_{s,i}\), so doubling that sum gives \(2\). This is (6).
+
+\newpage
+\sct{6}{A bound independent of the tiling}
+
+\lead{Lemma 5.} Every tiling in §5 gives a listed table embedding into the ambient algebra there.
+
+\lead{Proof.} Call \(N,N'\) and the four masks \(M_s,M'_s\) positive, and \(U,V\) and the \(n\) tile names \(P_i\) negative. Write \(\Sat\) for the constant \(2\) function. Two positive generators multiply to \(\Sat\), since their saturated bands have tag sumset \(C\), and every spatial coordinate can be realized. Two negative generators do likewise by negating the two tag sets. Also \(\Sat\) times any generator, or itself, is \(\Sat\).
+
+Every product thus belongs to a list consisting of \(\Sat\) and
+\[
+             ab,\qquad a\in\{1,\text{positive generators}\},\quad
+                         b\in\{1,\text{negative generators}\}.
+\]
+The list is closed under multiplication and has at most \(1+7(n+3)=7n+22\) terms. Take its additive span. This is a unital subsemiring, of cardinality at most \(3^{7n+22}\) because coefficients \(0,1,2\) suffice. It has antisymmetric natural order: internal additive witnesses remain witnesses in the ambient order. We need no converse. The marked equations persist in the subsemiring, so an isomorphic table is on the list of §2. \qend
+
+\lead{Aperiodic multiplication in the input.} In fact every element \(x\) of this source satisfies \(x^2=x^3\). A sum consisting solely of copies of \(1\) is \(0,1\), or \(2\cdot 1\), with the stated property. Otherwise it contains \(\Sat\) or a nonempty product of generators as a term \(w\). Then \(w^2=w^3=\Sat\), so expansion and additive absorption by \(\Sat\) give \(x^2=x^3=\Sat\). Thus the list may optionally be filtered by this additional source identity. No such identity is assumed in a target.
+
+\lead{Proof of Theorem 1.} Apply the hypothesized total test to the list of §2 and accept if any answer is yes. A torus tiling supplies a finite commutative target by Lemma 5. If no plane tiling exists, Lemma 4 excludes every target for every listed table. This would separate the two tile classes in §2, a contradiction. The same argument applies with the optional filter. In particular any class of targets containing all finite commutative targets has an undecidable embeddability problem if it is contained in the class of semirings with monus. \qend
+
+\lead{Proof of Theorem 2.} Jeandel and Rao [6] give \(11\) Wang tiles admitting a plane tiling but no periodic tiling. Lemma 5 gives a source of size at most \(3^{7\cdot11+22}=3^{99}\) embedding in a commutative target. By Lemma 4 the same source cannot embed in any finite target. This is an existence bound, not an enumeration of its table. \qend
+
+\newpage
+\sct{7}{What is and is not verified}
+
+\lead{Totality.} Enumerating finite target tables and checking all injections recognizes finite-target yes instances. For arbitrary targets the negative instances are recognizable: write the first-order axioms (1), the semiring laws, antisymmetry, the required commutation law if applicable, and the finite diagram with distinct constants. A proof search for contradiction terminates on exactly the negative instances by completeness. Thus a partial procedure can handle the two extremes of Theorem 1 by parallel searches, without halting everywhere. The impossibility concerns a \emph{total} separator. There can be no computable uniform upper bound on the smallest finite witness for finite-target yes inputs, since one could then decide that problem.
+
+\lead{Lean.} The accompanying project uses Lean 4.33.1 with pinned Mathlib. In the namespace \texttt{Domino}, \texttt{reduction} proves the equivalence between a tiling and a bounded marked input with a suitable embedding. The target size flag chooses plane or torus; the target commutation flag is independent. The proof includes the additive selector and the passage from quadrant to plane, where a common ultrafilter implements the limiting translation. The numbered-table version is \texttt{survey}. Theorems \texttt{any\_target} and \texttt{finite\_target} verify the finite Boolean search relative to an oracle correct on legal commutative tables. The list bound is not used as a practical enumeration.
+
+Theorem \texttt{separation} gives the conditional form of Theorem 2 for any aperiodic tile system. Neither the classical theorems [4–6] nor a model of Turing computation is formalized here. The nonseparability inference, semidecision discussion and optional input identity in §6 are prose arguments. The reductions need no claim about the priority of this preprint.
+
+\lead{Finite checks.} An independent array implementation compares (3)–(6) with the adjacency rules on \(154\) binary labellings and \(256\) rule pairs per labelling, including periods of length one. Another script checks the selector on capped naturally ordered additive tables through six elements. These tests supplement, not replace, the universal proofs.
+
+{\small
+\lead{References.}\par
+[1] G. Badia et al., eds. \emph{Semirings in Databases, Automata, and Logic}. Dagstuhl Reports 15(2), 89–109 (2025), \href{https://doi.org/10.4230/DagRep.15.2.89}{doi:10.4230/DagRep.15.2.89}. P. Aglianò, §4.3, pp. 105–106.\par
+[2] Y. Wang. \href{https://github.com/zianyan233/monus-semiring-embedding}{\emph{Finite Threshold Tests for Monus Extensions of Semirings}}. 2026.\par
+[3] Y. Wang. \href{https://github.com/zianyan233/monus-embedding-undecidability}{\emph{Undecidability of Embedding Finite Semirings in Semirings with Monus}}. 2026.\par
+[4] Yu. Sh. Gurevich and I. O. Koryakov. \href{https://web.eecs.umich.edu/~gurevich/Opera/16en.pdf}{Remarks on Berger's paper on the domino problem}. \emph{Siberian Math. J.} 13, 319–321 (1972), \href{https://doi.org/10.1007/BF00971620}{doi:10.1007/BF00971620}.\par
+[5] A. Kuusisto, J. Meyers and J. Virtema. \href{https://lmcs.episciences.org/728/pdf}{Undecidable first-order theories of affine geometries}. \emph{Logical Methods in Computer Science} 9(4:26), 1–23 (2013), §2.4, p. 7.\par
+[6] E. Jeandel and M. Rao. An aperiodic set of 11 Wang tiles. \emph{Advances in Combinatorics} 2021:1 (2021), \href{https://doi.org/10.19086/aic.18614}{doi:10.19086/aic.18614}.\par
+\lead{Disclosure.} The mathematical work, formalization, code and manuscript were developed with substantial AI assistance. Kernel checks establish neither priority nor peer review.}
+\end{document}

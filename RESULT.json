@@ -1,0 +1,43 @@
+{
+  "status": "SOLVED",
+  "headline": "No total computable test separates finite commutative monus embeddability from nonembeddability into any monus semiring, even on finite commutative input tables with 3x = 2x.",
+  "scope": "Finite commutative unital semirings given by full operation tables and constants, with antisymmetric additive order. Embeddings are injective 0,1,+,* homomorphisms. Independent finiteness and commutativity requirements on the target yield four undecidable problems.",
+  "theorems": {
+    "Domino.reduction": "For n tile types, existence of a plane (respectively torus) tiling is equivalent to a marked input of size at most 3^(7n+22) with a monus extension (respectively a finite one). Commutativity of the target may independently be required.",
+    "Domino.survey": "The equivalence holds for explicitly numbered tables under the same bound.",
+    "Domino.search_correct": "Boolean finite disjunction using an exact oracle for unmarked legal tables.",
+    "Domino.any_target": "Without a finiteness constraint, the Boolean disjunction decides plane tiling relative to that oracle.",
+    "Domino.finite_target": "With a finiteness constraint, the Boolean disjunction decides torus tiling relative to that oracle.",
+    "Domino.separation": "Any aperiodic finite tile system yields one finite commutative input embeddable in a commutative monus target but in no finite monus target."
+  },
+  "lean_files": [
+    "lean/Count.lean",
+    "lean/Grid.lean",
+    "lean/Tables.lean",
+    "lean/Checks.lean",
+    "lean/Selector.lean",
+    "lean/Stencil.lean",
+    "lean/Walk.lean",
+    "lean/Bridge.lean",
+    "lean/Convolution.lean",
+    "lean/Tags.lean",
+    "lean/Tiles.lean",
+    "lean/Palette.lean",
+    "lean/Arena.lean",
+    "lean/Shuttle.lean",
+    "lean/Survey.lean"
+  ],
+  "verify_cmd": "bash verification/python.sh && (cd lean && lake build) && bash verification/lean.sh",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_reports": 54,
+  "lean_log": "verification/lean-output.txt",
+  "python_log": "verification/python-output.txt",
+  "paper": "paper/main.pdf",
+  "verification_scope": "Lean verifies the bounded Boolean oracle reductions for all four pairs of target flags and the conditional infinite-target example. Gurevich–Koryakov's inseparability theorem and Jeandel–Rao's aperiodic tile system are external. The total-separator inference, semidecision discussion and optional input identity x² = x³ are prose arguments."
+}

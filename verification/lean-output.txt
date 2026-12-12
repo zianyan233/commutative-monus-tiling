@@ -1,0 +1,72 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking Count
+'MonusDecision.Digit.total_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Digit.total_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonusDecision.Digit.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid
+Checking Tables
+'MonusDecision.Raw.encode_laws' depends on axioms: [propext, Quot.sound]
+'MonusDecision.Raw.renumber' depends on axioms: [Quot.sound]
+'MonusDecision.Raw.interpret' depends on axioms: [Quot.sound]
+Checking Checks
+'MonusDecision.Raw.laws_iff' does not depend on any axioms
+Checking Selector
+'Domino.maximal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stencil
+'Domino.test_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.stamp_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Walk
+'Domino.repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.walk_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.choose_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge
+'Domino.Rules.from_quadrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Rules.from_periods' depends on axioms: [propext, Quot.sound]
+Checking Convolution
+'Domino.Conv.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Conv.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Conv.instCommSemiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Conv.instOrderedSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Conv.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Conv.product_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tags
+'Domino.Bands.full' depends on axioms: [propext, Quot.sound]
+'Domino.Bands.opposite' depends on axioms: [propext]
+'Domino.Bands.sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Bands.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Bands.M_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tiles
+'Domino.Bands.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Bands.N_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Bands.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Bands.stamps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Palette
+'Domino.Palette.times' depends on axioms: [propext]
+'Domino.Palette.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Palette.combos_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Palette.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Arena
+'Domino.Bands.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Bands.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Bands.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.Bands.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Shuttle
+'Domino.read_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.manufacture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Survey
+'Domino.numbered_comm' depends on axioms: [Quot.sound]
+'Domino.survey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.query_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.search_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.any_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Domino.finite_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 15 modules; 54 axiom reports; fresh local objects.

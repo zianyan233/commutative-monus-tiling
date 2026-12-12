@@ -1,0 +1,19 @@
+{
+  "title": "Wang Tiles and Monus Extensions of Finite Commutative Semirings",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "status": "preprint",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "No total computable test separates finite commutative semirings that embed in finite commutative semirings with monus from finite commutative semirings that do not embed in any semiring with monus. A tiling reduction gives undecidability for each combination of finite or arbitrary, and commutative or arbitrary, targets.",
+  "verification": "15 Lean 4.33.1 modules with 54 standard-only axiom checks verify the finite-table and tiling bridges. The cited tiling undecidability and metacomputability steps are given in prose.",
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+}

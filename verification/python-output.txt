@@ -1,0 +1,9 @@
+Four full sumsets and opposite-sign exclusion verified.
+1 x 1: labellings=2, marked rule pairs=128/512, checkerboard palette/source=11/30
+1 x 2: labellings=4, marked rule pairs=160/1024, checkerboard palette/source=15/78
+2 x 1: labellings=4, marked rule pairs=160/1024, checkerboard palette/source=15/78
+2 x 2: labellings=16, marked rule pairs=256/4096, checkerboard palette/source=15/294
+2 x 3: labellings=64, marked rule pairs=364/16384
+3 x 2: labellings=64, marked rule pairs=364/16384
+PASS: 154 binary labellings, 39,424 exact two-rule comparisons.
+PASS: selector census through size six; 435 labelled tables, 30 monus cuts.
